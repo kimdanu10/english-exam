@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026학년도 2학기 1학년 공통영어2 기말대비 학습지 주요표현 익힘 자료 서술형 영작 연습</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6fb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes indicatorPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Gap slot between/around placed words */
+    .gap-slot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 40px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: width 0.1s ease, background-color 0.1s ease;
+    }
+
+    .gap-slot::before {
+      content: "";
+      width: 2px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: transparent;
+      transition: all 0.1s ease;
+    }
+
+    .gap-slot:hover {
+      width: 18px;
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+
+    .gap-slot:hover::before {
+      background-color: #93c5fd;
+      height: 26px;
+    }
+
+    .gap-slot.active-insert {
+      width: 18px;
+      background-color: rgba(37, 99, 235, 0.12);
+    }
+
+    .gap-slot.active-insert::before {
+      width: 3px;
+      height: 30px;
+      background-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      animation: indicatorPulse 1.1s infinite ease-in-out;
+    }
+
+    .gap-slot.drag-target {
+      width: 26px;
+      background-color: rgba(29, 78, 216, 0.18);
+    }
+
+    .gap-slot.drag-target::before {
+      width: 4px;
+      height: 34px;
+      background-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+      animation: none;
+    }
+
+    .draggable-tile {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tile-dragging {
+      opacity: 0.35 !important;
+      transform: scale(0.96);
+    }
+
+    .drag-floating-chip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
+      transform: translate(-50%, -125%);
+      white-space: nowrap;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="block text-[11px] font-bold text-blue-600 tracking-tight">2026학년도 2학기 1학년 공통영어2 기말대비 학습지 주요표현 익힘 자료</span>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug">
+            서술형 영작 연습
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+            완료 <strong id="statSolved" class="text-blue-600 font-extrabold">0</strong> / 26
+          </div>
+          <div class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">
+            오답 노트 <strong id="statWrong" class="text-rose-600 font-extrabold">0</strong>
+          </div>
+          <button
+            type="button"
+            id="btnResetProgress"
+            class="px-2.5 py-1 rounded-full bg-white border border-slate-300 text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-300 transition"
+          >
+            전체 초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline reset confirmation -->
+      <div id="resetConfirmBar" class="hidden items-center justify-between flex-wrap gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">
+        <span>저장된 학습 진도와 오답 노트 기록을 모두 초기화할까요?</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnConfirmReset" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white hover:bg-rose-700">초기화 실행</button>
+          <button type="button" id="btnCancelReset" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">취소</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 flex flex-col gap-4">
+    <!-- Mode, Navigation Order & Passage Filters -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button
+              type="button"
+              id="btnModeBank"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-600 shadow-sm"
+            >
+              단어 배열
+            </button>
+            <button
+              type="button"
+              id="btnModeTyping"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900"
+            >
+              직접 타이핑
+            </button>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button
+              type="button"
+              id="btnOrderSequential"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs"
+            >
+              순차 이동
+            </button>
+            <button
+              type="button"
+              id="btnOrderRandom"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900"
+            >
+              랜덤 이동
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="btnToggleReviewMode"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:border-rose-300 transition"
+          >
+            <span>오답 집중 복습</span>
+            <span id="reviewBadgeCount" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-extrabold">0</span>
+          </button>
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="문항·단어·해석 검색..."
+            class="w-36 sm:w-44 px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+          />
+        </div>
+      </div>
+
+      <div id="passageTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Wrong-Answer Notebook Panel -->
+    <section id="wrongNotebookPanel" class="hidden bg-white rounded-2xl border border-rose-200 p-4 shadow-sm flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-rose-800">오답 노트</h2>
+          <p class="text-xs text-slate-500">
+            세션 중 한 번이라도 틀리거나 힌트를 본 문항은 수정 후 정답이 되어도 유지됩니다. 오답 집중 복습에서는 틀린 이유만 보여줍니다.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btnDeleteAllWrong"
+          class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700 transition"
+        >
+          전체 오답 삭제
+        </button>
+      </div>
+
+      <div id="deleteAllWrongConfirm" class="hidden items-center justify-between flex-wrap gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800">
+        <span>오답 노트의 모든 문항 기록을 삭제할까요?</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnConfirmDeleteAllWrong" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white hover:bg-rose-700">모두 삭제</button>
+          <button type="button" id="btnCancelDeleteAllWrong" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">취소</button>
+        </div>
+      </div>
+
+      <div id="wrongListContainer" class="flex flex-col gap-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Question Selector Strip -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-3.5 shadow-sm flex flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] sm:text-xs font-bold text-slate-500">
+        <span id="navSummary">전체 26문항 중 1번째 (01번)</span>
+        <span>초록: 완료 · 빨간 테두리: 오답 노트</span>
+      </div>
+      <div id="questionNavStrip" class="flex flex-wrap gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Main Practice Card -->
+    <section id="questionCard" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-md flex flex-col gap-4 sm:gap-5">
+      <!-- Top Badges & Helper Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span id="qPassageBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs sm:text-sm font-extrabold">[20번]</span>
+          <span id="qIndexBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">문항 1 / 26</span>
+          <span id="qSolvedBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">미완료</span>
+          <span id="qWrongBadge" class="hidden px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-extrabold">오답 노트 기록</span>
+          <button
+            type="button"
+            id="btnDeleteCurrentWrong"
+            class="hidden px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 text-xs font-extrabold hover:bg-rose-100 transition"
+          >
+            오답 삭제
+          </button>
+        </div>
+
+        <div id="standardHelperButtons" class="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            id="btnHint"
+            class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 text-xs font-bold hover:bg-amber-100 transition"
+          >
+            힌트
+          </button>
+          <button
+            type="button"
+            id="btnToggleModelAnswer"
+            class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition"
+          >
+            정답 보기
+          </button>
+        </div>
+      </div>
+
+      <!-- Korean Prompt -->
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600">
+        <span class="block text-[11px] font-extrabold text-blue-600 mb-1">우리말 해석</span>
+        <p id="koreanPromptText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed break-keep"></p>
+      </div>
+
+      <!-- Wrong-Answer Review Diagnostic Reason Box (Reasons only, no answer revealed) -->
+      <div id="reviewReasonBox" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 flex-col gap-1.5">
+        <span class="text-xs font-extrabold text-amber-900">오답 집중 복습 · 틀린 이유 (모범답안 미공개 · 처음부터 직접 영작)</span>
+        <ul id="reviewReasonList" class="list-disc list-inside text-xs sm:text-sm font-semibold text-amber-950 space-y-1"></ul>
+      </div>
+
+      <!-- Hint & Model Answer Boxes (Hidden during wrong-answer review mode) -->
+      <div id="hintBox" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 font-semibold"></div>
+      <div id="modelAnswerBox" class="hidden px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-slate-900">
+        <span class="block text-[11px] font-extrabold text-blue-700 mb-0.5">모범답안</span>
+        <p id="modelAnswerText" class="font-bold leading-relaxed"></p>
+      </div>
+
+      <!-- Mode 1: Word Arrangement -->
+      <div id="wordArrangementSection" class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-bold text-slate-500">
+          <span>단어 클릭/드래그로 추가·삽입 · 간격 클릭 시 커서(|) 지정(1회 후 초기화) · 배치 단어 클릭 시 복귀 · 드래그로 순서 이동</span>
+          <span id="placedCountLabel" class="text-blue-600 font-extrabold">0 / 0개 배치</span>
+        </div>
+
+        <div
+          id="placedWordsArea"
+          class="min-h-[116px] p-3 rounded-xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center content-start gap-y-2 transition-colors"
+        >
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="btnUndoLastPlaced"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition"
+          >
+            마지막 단어 되돌리기
+          </button>
+          <button
+            type="button"
+            id="btnClearPlaced"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 transition"
+          >
+            처음부터 다시 배열
+          </button>
+          <button
+            type="button"
+            id="btnShuffleBank"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 transition"
+          >
+            단어 섞기
+          </button>
+        </div>
+
+        <div class="text-xs font-bold text-slate-500 mt-1">단어 은행 (클릭 또는 드래그하여 배열 영역으로 이동)</div>
+        <div
+          id="wordBankArea"
+          class="min-h-[96px] p-3 rounded-xl bg-slate-100/80 border border-slate-200 flex flex-wrap gap-2 content-start"
+        >
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Mode 2: Direct Typing -->
+      <div id="directTypingSection" class="hidden flex-col gap-2.5">
+        <label for="typingInput" class="text-xs font-bold text-slate-600">
+          영어 문장을 처음부터 직접 입력하세요 (Enter: 채점 · Shift+Enter: 줄바꿈)
+        </label>
+        <textarea
+          id="typingInput"
+          rows="2"
+          placeholder="영어 문장을 직접 입력해 보세요..."
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          class="w-full p-3.5 rounded-xl border-2 border-slate-300 text-sm sm:text-base font-semibold text-slate-900 focus:outline-none focus:border-blue-600 resize-none leading-relaxed"
+        ></textarea>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btnClearTyping"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 transition"
+          >
+            입력 지우기
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button
+          type="button"
+          id="btnCheckAnswer"
+          class="px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-extrabold shadow-sm hover:bg-blue-700 active:translate-y-0.5 transition"
+        >
+          채점하기
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btnPrevQuestion"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition"
+          >
+            ← 이전
+          </button>
+          <button
+            type="button"
+            id="btnNextQuestion"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition"
+          >
+            다음 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Grading Feedback Card -->
+      <div id="gradingFeedbackCard" class="hidden p-4 rounded-xl border flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="gradingFeedbackTitle" class="text-sm sm:text-base font-extrabold"></div>
+          <button
+            type="button"
+            id="btnFeedbackDeleteWrong"
+            class="hidden px-2.5 py-1 rounded-lg bg-white border border-rose-300 text-xs font-bold text-rose-700 hover:bg-rose-50 transition"
+          >
+            오답 삭제
+          </button>
+        </div>
+        <div id="gradingReasonsList" class="flex flex-col gap-1 text-xs sm:text-sm font-semibold"></div>
+        <div id="gradingTokenDiff" class="flex flex-wrap gap-1.5"></div>
+        <div id="gradingAnswerSummary" class="p-3 rounded-lg bg-white/90 border border-slate-200 text-xs sm:text-sm text-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- Empty Filter State -->
+    <section id="emptyFilterCard" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm flex-col items-center gap-3">
+      <h2 class="text-base sm:text-lg font-extrabold text-slate-900">표시할 문항이 없습니다</h2>
+      <p class="text-xs sm:text-sm text-slate-500">오답 노트에 등록된 문항이 없거나 검색 조건과 일치하는 문항이 없습니다.</p>
+      <button
+        type="button"
+        id="btnShowAllQuestions"
+        class="mt-1 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-extrabold hover:bg-blue-700 transition"
+      >
+        전체 문항 보기
+      </button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. Exact 26 Items Across Passages [20번]–[40번]
+         ====================================================================== */
+      const ITEMS = [
+        {
+          id: 1,
+          code: "01",
+          passage: "[20번]",
+          en: "We might not think of ourselves as global citizens yet, but it's both necessary and possible to do so.",
+          ko: "우리는 아직 우리 자신을 세계 시민이라고 생각하지 않을 수도 있지만, 그렇게 생각하는 것은 필요하면서도 가능하기도 하다."
+        },
+        {
+          id: 2,
+          code: "02",
+          passage: "[20번]",
+          en: "Given the connections between people around the world and the common challenges we face, we need to layer global citizenship on to these other identities.",
+          ko: "전 세계 사람들 간의 연결과 우리가 직면한 공통 과제들을 고려할 때 우리는 이러한 다른 정체성들 위에 세계 시민 정체성을 쌓을 필요가 있다."
+        },
+        {
+          id: 3,
+          code: "03",
+          passage: "[21번]",
+          en: "The Solution to Career Dissatisfaction: Change Your Approach, Not Your Job",
+          ko: "직업적 불만족의 해법: 일자리가 아닌 접근법을 바꿔라."
+        },
+        {
+          id: 4,
+          code: "04",
+          passage: "[21번]",
+          en: "Among unsatisfied professionals, there's a repeating theme — the belief that someday things will miraculously change and they'll stumble into the perfect job or career.",
+          ko: "만족하지 못하는 직업인들 사이에는 되풀이해서 나타나는 주제가 있다. 그것은 언젠가 상황이 기적적으로 바뀌어 자신들이 우연히 완벽한 일자리나 경력을 마주칠 것이라는 믿음이다."
+        },
+        {
+          id: 5,
+          code: "05",
+          passage: "[22번]",
+          en: "Instead, how we perceive and understand time is to a large degree shaped by tradition and / cultural norms.",
+          ko: "오히려 우리가 시간을 인식하고 이해하는 방식은 상당한 정도로 전통과 문화적 기준에 의해 형성된다."
+        },
+        {
+          id: 6,
+          code: "06",
+          passage: "[23번]",
+          en: "Protecting those who would assist in reducing unlawful or even criminal behaviour has two main functions: Protecting the individual's actions as well as protecting the public good.",
+          ko: "위법하거나 심지어 범죄인 행위를 줄이는 데 도움을 주려는 사람들을 보호하는 것은 두 가지 주요 기능을 지닌다: 즉, 그 사람의 행위를 보호하는 것과 공익을 보호하는 것이다."
+        },
+        {
+          id: 7,
+          code: "07",
+          passage: "[23번]",
+          en: "A well-balanced whistleblower protection may have positive effects on both of these.",
+          ko: "균형이 잘 잡힌 내부 고발자 보호는 이 두 가지 모두에 긍정적인 영향을 미칠 수 있다."
+        },
+        {
+          id: 8,
+          code: "08",
+          passage: "[24번]",
+          en: "We fall in love with the idea of a goal, pushing out of mind how different our day-to-day will need to be for us to make it happen.",
+          ko: "우리는 목표에 대한 '상상과 사랑'에 빠져, 우리가 그것을 실현하기 위해서 우리의 하루하루가 얼마나 달라져야 할지를 생각에서 밀어낸다."
+        },
+        {
+          id: 9,
+          code: "09",
+          passage: "[24번]",
+          en: "In fact, research even suggests that positive fantasies about our future can lead us to put less effort into our goals because our fantasies provide us with a false and premature sense of accomplishment.",
+          ko: "실제로, 연구는 심지어 우리의 미래에 대한 긍정적 환상이 우리가 우리의 목표에 노력을 '덜' 기울이게 할 수 있다는 것을 시사한다. 왜냐하면 우리의 환상이 우리에게 거짓되고 이른 성취감을 주기 때문이다."
+        },
+        {
+          id: 10,
+          code: "10",
+          passage: "[29번]",
+          en: "But in other cases, even discoveries in rats or mice, which are mammals and biologically much closer to us, are difficult to translate into humans.",
+          ko: "하지만 다른 경우에서는 포유류이며 생물학적으로 우리에게 훨씬 더 가까운 쥐나 생쥐에서의 발견들조차도 인간에게 적용하기가 어렵다!"
+        },
+        {
+          id: 11,
+          code: "11",
+          passage: "[29번]",
+          en: "It may be a very long time before any findings gained from hydra or jellyfish are useful to us.",
+          ko: "히드라나 해파리로부터 얻은 어떠한 발견들도 우리에게 유용하기까지는 매우 오랜 시간이 걸릴지도 모른다."
+        },
+        {
+          id: 12,
+          code: "12",
+          passage: "[30번]",
+          en: "The electricity companies' \"freedom\" is increased at the expense of the ordinary individual, who must suffer from increased taxation to pay for the subsidy.",
+          ko: "전력 회사들의 자유는 일반 개인을 희생시켜 증가하는데, 이들은 보조금을 지급하기 위해 늘어난 세금으로 인해 고통을 겪어야 한다."
+        },
+        {
+          id: 13,
+          code: "13",
+          passage: "[30번]",
+          en: "Indeed, electricity prices may end up lower than they should be and electricity consumption higher, which will worsen global warming, even though the emissions per unit of electricity have been reduced.",
+          ko: "실제로 전기 가격은 그래야 하는 것보다 결국 더 낮아질 수 있고 전기 소비는 더 높아질 수 있으며, 이는 비록 전기 단위당 배출량은 감소했을지라도 지구 온난화를 더욱 악화시킬 것이다."
+        },
+        {
+          id: 14,
+          code: "14",
+          passage: "[31번]",
+          en: "All of classical economics is based on the notion that there isn't usually enough of anything to give everyone everything they want or need.",
+          ko: "고전 경제학 전체는 모든 사람에게 그들이 원하거나 필요로 하는 모든 것을 제공하기에는 대체로 어떤 것이든 충분하지 않다는 개념에 기초하고 있다."
+        },
+        {
+          id: 15,
+          code: "15",
+          passage: "[31번]",
+          en: "Generative AI has the potential to allow many dimensions of our own society to be similarly highly abundant.",
+          ko: "생성형 AI는 우리 사회의 많은 측면이 마찬가지로 매우 풍요로워질 수 있게 할 잠재력을 지니고 있다."
+        },
+        {
+          id: 16,
+          code: "16",
+          passage: "[32번]",
+          en: "The Key to Effective Listening is Demonstrating That You Have Listened",
+          ko: "경청의 핵심은 들었음을 보여주는 것"
+        },
+        {
+          id: 17,
+          code: "17",
+          passage: "[32번]",
+          en: "Without some sort of outward signal that indicates they listened, it's impossible to know whether or not they actually did.",
+          ko: "그들이 귀를 기울였음을 보여주는 어떤 종류의 외적인 신호가 없이는 그들이 실제로 그렇게 했는지 아닌지를 아는 것은 불가능하다."
+        },
+        {
+          id: 18,
+          code: "18",
+          passage: "[33번]",
+          en: "This intertwining of space, place, and experience challenges the idea of place as passive backdrop.",
+          ko: "공간, 장소, 그리고 경험의 이러한 얽힘은 수동적 배경으로서의 장소라는 개념에 이의를 제기한다."
+        },
+        {
+          id: 19,
+          code: "19",
+          passage: "[33번]",
+          en: "Beings surround themselves with the places where they find themselves, the way one wraps oneself up in a garment that is at one and the same time a disguise and a characterization.",
+          ko: "존재들은 자신들을 발견하게 되는 장소들로 스스로를 둘러싸는데, 이는 어떤 사람이 변장인 동시에 그 사람을 특징짓는 것이기도 한 의복으로 자신을 감싸는 것과 같다."
+        },
+        {
+          id: 20,
+          code: "20",
+          passage: "[34번]",
+          en: "The Necessity and Usefulness of Simplified Assumptions in Scientific Modeling",
+          ko: "과학적 모델 구축에서 단순화된 가정의 필요성과 유용성"
+        },
+        {
+          id: 21,
+          code: "21",
+          passage: "[34번]",
+          en: "The key point is that we can build useful models at one level of analysis without a complete accounting of what's happening at all levels.",
+          ko: "핵심은 우리가 모든 수준에서 일어나고 있는 것에 대한 완전한 설명 없이 하나의 분석 수준에서 유용한 모형을 구축할 수 있다는 것이다."
+        },
+        {
+          id: 22,
+          code: "22",
+          passage: "[38번]",
+          en: "Regardless of whether the statement was true or false, belief in the truth of the claim went up as a function of repetition.",
+          ko: "그 진술문이 참이든 거짓이든 상관없이, 그 주장의 진실성에 대한 믿음은 반복의 작용에 따라 올라갔다."
+        },
+        {
+          id: 23,
+          code: "23",
+          passage: "[38번]",
+          en: "The more often you hear a statement, the more 'true' it sounds.",
+          ko: "여러분이 어떤 진술문을 더 자주 들을수록, 그것은 더 '참인' 것처럼 들린다."
+        },
+        {
+          id: 24,
+          code: "24",
+          passage: "[39번]",
+          en: "When submerged underwater, to avoid feeling the pressure of the surrounding environment, it is necessary to maintain the condition of equal external and internal pressure.",
+          ko: "물속에 잠겼을 때, 주변 환경의 압력을 느끼는 것을 피하기 위해 동일한 외부와 내부 압력 상태를 유지하는 것이 필요하다."
+        },
+        {
+          id: 25,
+          code: "25",
+          passage: "[40번]",
+          en: "The ethical line is not whether nudging exists, but whether it is transparent, reversible, and aligned with the user's interests.",
+          ko: "윤리적 기준은 행동 유도가 존재하느냐가 아니라, 그것이 투명하고, 되돌릴 수 있으며, 사용자의 이익과 일치하는지이다."
+        },
+        {
+          id: 26,
+          code: "26",
+          passage: "[40번]",
+          en: "Defaults are powerful, and when chosen carefully, they can reduce environmental impact without removing user agency.",
+          ko: "기본값들은 영향력이 크고, 신중하게 선택될 경우 그것들은 사용자 주체성을 없애지 않으면서 환경적 영향을 줄일 수 있다."
+        }
+      ];
+
+      const PASSAGE_TABS = [
+        "전체",
+        "[20번]", "[21번]", "[22번]", "[23번]", "[24번]",
+        "[29번]", "[30번]", "[31번]", "[32번]", "[33번]",
+        "[34번]", "[38번]", "[39번]", "[40번]"
+      ];
+
+      const STORAGE_KEY = "gongtong_eng2_arr_app_v6";
+
+      /* ======================================================================
+         2. Tokenization & Diagnostic Grading
+         ====================================================================== */
+      function extractWordTiles(sentence) {
+        return sentence
+          .trim()
+          .split(/\s+/)
+          .filter(function (token) { return token !== "/"; })
+          .map(function (word, idx) {
+            return { tileId: idx, text: word };
+          });
+      }
+
+      function normalizeComparableToken(word) {
+        return word
+          .toLowerCase()
+          .replace(/^[“"'‘(\[{]+|[”"'’)\].,!?:;—–-]+$/g, "")
+          .trim();
+      }
+
+      function tokenizeForGrade(text) {
+        return text
+          .trim()
+          .split(/\s+/)
+          .filter(function (tok) { return tok !== "" && tok !== "/"; })
+          .map(function (raw) {
+            return { raw: raw, norm: normalizeComparableToken(raw) };
+          })
+          .filter(function (item) { return item.norm.length > 0; });
+      }
+
+      function gradeSentence(targetEn, userText) {
+        const targetToks = tokenizeForGrade(targetEn);
+        const userToks = tokenizeForGrade(userText);
+
+        const targetJoined = targetToks.map(function (t) { return t.norm; }).join(" ");
+        const userJoined = userToks.map(function (u) { return u.norm; }).join(" ");
+
+        if (targetJoined.length > 0 && targetJoined === userJoined) {
+          return {
+            isCorrect: true,
+            reasons: [],
+            userDiff: userToks.map(function (u) { return { text: u.raw, ok: true }; })
+          };
+        }
+
+        const m = targetToks.length;
+        const n = userToks.length;
+        const dp = Array.from({ length: m + 1 }, function () {
+          return new Array(n + 1).fill(0);
+        });
+
+        for (let i = m - 1; i >= 0; i--) {
+          for (let j = n - 1; j >= 0; j--) {
+            if (targetToks[i].norm === userToks[j].norm) {
+              dp[i][j] = 1 + dp[i + 1][j + 1];
+            } else {
+              dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+            }
+          }
+        }
+
+        const matchedTarget = new Set();
+        const matchedUser = new Set();
+        let i = 0;
+        let j = 0;
+        while (i < m && j < n) {
+          if (targetToks[i].norm === userToks[j].norm) {
+            matchedTarget.add(i);
+            matchedUser.add(j);
+            i++;
+            j++;
+          } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+            i++;
+          } else {
+            j++;
+          }
+        }
+
+        const userDiff = userToks.map(function (u, idx) {
+          return { text: u.raw, ok: matchedUser.has(idx) };
+        });
+
+        const targetNormSet = new Set(targetToks.map(function (t) { return t.norm; }));
+        const userNormSet = new Set(userToks.map(function (u) { return u.norm; }));
+
+        const missingTokens = targetToks.filter(function (_, idx) { return !matchedTarget.has(idx); });
+        const extraOrWrongTokens = userDiff.filter(function (d) { return !d.ok; });
+
+        const hasOrderOrMissing = missingTokens.length > 0;
+        const hasFormOrExtra = extraOrWrongTokens.some(function (tok) {
+          return !targetNormSet.has(normalizeComparableToken(tok.text));
+        });
+        const hasMisplacedExisting = extraOrWrongTokens.some(function (tok) {
+          return targetNormSet.has(normalizeComparableToken(tok.text));
+        });
+
+        const reasons = [];
+        if (userToks.length === 0) {
+          reasons.push("빈 답안입니다. 문장을 처음부터 구성하거나 입력해 주세요.");
+        } else {
+          if (hasMisplacedExisting || (hasOrderOrMissing && userNormSet.size > 0)) {
+            reasons.push(
+              "어순 오류 또는 누락 단어: 기준 문장과 어순이 다르거나 빠진 단어가 있습니다 (" +
+              missingTokens.length +
+              "개 확인 필요)."
+            );
+          }
+          if (hasFormOrExtra) {
+            reasons.push(
+              "철자·어형 또는 추가 단어 차이: 단어의 철자·시제·단/복수 형태가 다르거나 불필요한 단어가 포함되었습니다."
+            );
+          }
+          if (reasons.length === 0) {
+            reasons.push("어순 또는 단어 형태가 모범답안과 다릅니다.");
+          }
+        }
+
+        return {
+          isCorrect: false,
+          reasons: reasons,
+          userDiff: userDiff
+        };
+      }
+
+      function shuffleBankOrder(tileList) {
+        const copy = tileList.slice();
+        for (let pass = 0; pass < 5; pass++) {
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          const identical = copy.every(function (t, idx) { return t.tileId === tileList[idx].tileId; });
+          if (!identical || copy.length < 2) break;
+        }
+        return copy;
+      }
+
+      /* ======================================================================
+         3. State & Persistence
+         ====================================================================== */
+      const state = {
+        mode: "bank", // "bank" | "typing"
+        navOrder: "sequential", // "sequential" | "random"
+        passageFilter: "전체",
+        reviewMode: false,
+        searchQuery: "",
+        currentId: 1,
+        solvedIds: [],
+        wrongIds: [],
+        hadMistakeById: {},
+        workById: {},
+        modelAnswerVisible: false
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return;
+          if (parsed.mode === "bank" || parsed.mode === "typing") state.mode = parsed.mode;
+          if (parsed.navOrder === "sequential" || parsed.navOrder === "random") state.navOrder = parsed.navOrder;
+          if (PASSAGE_TABS.indexOf(parsed.passageFilter) !== -1) state.passageFilter = parsed.passageFilter;
+          if (typeof parsed.reviewMode === "boolean") state.reviewMode = parsed.reviewMode;
+          if (typeof parsed.currentId === "number") state.currentId = parsed.currentId;
+          if (Array.isArray(parsed.solvedIds)) state.solvedIds = parsed.solvedIds;
+          if (Array.isArray(parsed.wrongIds)) state.wrongIds = parsed.wrongIds;
+          if (parsed.hadMistakeById && typeof parsed.hadMistakeById === "object") {
+            state.hadMistakeById = parsed.hadMistakeById;
+          }
+          if (parsed.workById && typeof parsed.workById === "object") {
+            state.workById = parsed.workById;
+          }
+        } catch (err) {
+          console.warn("상태 로드 실패:", err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              mode: state.mode,
+              navOrder: state.navOrder,
+              passageFilter: state.passageFilter,
+              reviewMode: state.reviewMode,
+              currentId: state.currentId,
+              solvedIds: state.solvedIds,
+              wrongIds: state.wrongIds,
+              hadMistakeById: state.hadMistakeById,
+              workById: state.workById
+            })
+          );
+        } catch (err) {
+          console.warn("상태 저장 실패:", err);
+        }
+      }
+
+      function getItemById(id) {
+        return ITEMS.find(function (it) { return it.id === id; }) || ITEMS[0];
+      }
+
+      function ensureWork(item, startBlank) {
+        const tiles = extractWordTiles(item.en);
+        if (!state.workById[item.id] || startBlank) {
+          state.workById[item.id] = {
+            bankOrder: shuffleBankOrder(tiles).map(function (t) { return t.tileId; }),
+            placedIds: [],
+            insertIndex: null,
+            typingText: "",
+            feedback: null,
+            reviewReasons: [],
+            correctedAfterMistake: false
+          };
+        }
+        const w = state.workById[item.id];
+        if (!Array.isArray(w.placedIds)) w.placedIds = [];
+        if (typeof w.insertIndex !== "number" || isNaN(w.insertIndex)) {
+          w.insertIndex = null;
+        } else if (w.insertIndex < 0 || w.insertIndex > w.placedIds.length) {
+          w.insertIndex = null;
+        }
+        if (!Array.isArray(w.reviewReasons)) w.reviewReasons = [];
+        return w;
+      }
+
+      function recordWrongItem(itemId, reasons) {
+        state.hadMistakeById[itemId] = true;
+        if (state.wrongIds.indexOf(itemId) === -1) {
+          state.wrongIds.push(itemId);
+        }
+        const w = ensureWork(getItemById(itemId), false);
+        if (Array.isArray(reasons) && reasons.length > 0) {
+          w.reviewReasons = reasons.slice();
+        } else if (w.reviewReasons.length === 0) {
+          w.reviewReasons = ["이전 시도에서 오답이 발생했거나 힌트를 확인한 문항입니다."];
+        }
+      }
+
+      function deleteWrongItem(itemId) {
+        state.wrongIds = state.wrongIds.filter(function (id) { return id !== itemId; });
+        state.hadMistakeById[itemId] = false;
+        if (state.workById[itemId]) {
+          state.workById[itemId].reviewReasons = [];
+          state.workById[itemId].correctedAfterMistake = false;
+        }
+        saveState();
+        renderAll();
+      }
+
+      function deleteAllWrongItems() {
+        state.wrongIds = [];
+        state.hadMistakeById = {};
+        Object.keys(state.workById).forEach(function (k) {
+          if (state.workById[k]) {
+            state.workById[k].reviewReasons = [];
+            state.workById[k].correctedAfterMistake = false;
+          }
+        });
+        const bar = document.getElementById("deleteAllWrongConfirm");
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
+        saveState();
+        renderAll();
+      }
+
+      function markSolvedItem(itemId) {
+        if (state.solvedIds.indexOf(itemId) === -1) {
+          state.solvedIds.push(itemId);
+        }
+      }
+
+      function getFilteredItems() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return ITEMS.filter(function (item) {
+          if (state.passageFilter !== "전체" && item.passage !== state.passageFilter) {
+            return false;
+          }
+          if (state.reviewMode && state.wrongIds.indexOf(item.id) === -1) {
+            return false;
+          }
+          if (q.length > 0) {
+            const matchEn = item.en.toLowerCase().indexOf(q) !== -1;
+            const matchKo = item.ko.toLowerCase().indexOf(q) !== -1;
+            const matchCode = String(item.id) === q || item.code === q || item.passage.indexOf(q) !== -1;
+            if (!matchEn && !matchKo && !matchCode) return false;
+          }
+          return true;
+        });
+      }
+
+      /* ======================================================================
+         4. Word-Bank Tap/Drag & Placed-Tile Tap-to-Return/Drag Reorder
+         ====================================================================== */
+      function handleBankTileClick(item, tileId) {
+        const w = ensureWork(item, false);
+        if (w.placedIds.indexOf(tileId) !== -1) return;
+
+        if (typeof w.insertIndex === "number" && w.insertIndex >= 0 && w.insertIndex <= w.placedIds.length) {
+          w.placedIds.splice(w.insertIndex, 0, tileId);
+          w.insertIndex = null;
+        } else {
+          w.placedIds.push(tileId);
+          w.insertIndex = null;
+        }
+
+        saveState();
+        renderAll();
+      }
+
+      function handlePlacedTileReturn(item, fromIndex) {
+        const w = ensureWork(item, false);
+        if (fromIndex < 0 || fromIndex >= w.placedIds.length) return;
+        w.placedIds.splice(fromIndex, 1);
+        w.insertIndex = null;
+        saveState();
+        renderAll();
+      }
+
+      const dragState = {
+        sourceType: null, // "bank" | "placed"
+        tileId: null,
+        fromIndex: -1,
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        activeDrag: false,
+        suppressClick: false,
+        targetSlot: null,
+        floatingEl: null,
+        sourceEl: null
+      };
+
+      function isPointerOverPlacementArea(clientX, clientY) {
+        const placedArea = document.getElementById("placedWordsArea");
+        if (!placedArea) return false;
+        const rect = placedArea.getBoundingClientRect();
+        const pad = 16;
+        return (
+          clientX >= rect.left - pad &&
+          clientX <= rect.right + pad &&
+          clientY >= rect.top - pad &&
+          clientY <= rect.bottom + pad
+        );
+      }
+
+      function findNearestGapIndex(clientX, clientY, placedCount) {
+        const placedArea = document.getElementById("placedWordsArea");
+        const visibleSlots = Array.from(placedArea.querySelectorAll(".gap-slot")).filter(function (slot) {
+          return slot.offsetParent !== null;
+        });
+
+        if (visibleSlots.length === 0) {
+          return placedCount;
+        }
+
+        let bestIdx = placedCount;
+        let bestScore = Infinity;
+
+        visibleSlots.forEach(function (slot) {
+          const rect = slot.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = Math.abs(clientX - cx);
+          const dy = Math.abs(clientY - cy);
+          const score = dy * 4 + dx;
+          if (score < bestScore) {
+            bestScore = score;
+            bestIdx = parseInt(slot.dataset.gapIndex, 10);
+          }
+        });
+
+        return bestIdx;
+      }
+
+      function highlightTargetGap(slotIdx) {
+        dragState.targetSlot = slotIdx;
+        const placedArea = document.getElementById("placedWordsArea");
+        placedArea.querySelectorAll(".gap-slot").forEach(function (slot) {
+          const idx = parseInt(slot.dataset.gapIndex, 10);
+          slot.classList.toggle("drag-target", slotIdx !== null && idx === slotIdx);
+        });
+      }
+
+      function cleanupDragVisuals() {
+        if (dragState.floatingEl && dragState.floatingEl.parentNode) {
+          dragState.floatingEl.parentNode.removeChild(dragState.floatingEl);
+        }
+        if (dragState.sourceEl) {
+          dragState.sourceEl.classList.remove("tile-dragging");
+        }
+        const placedArea = document.getElementById("placedWordsArea");
+        if (placedArea) {
+          placedArea.classList.remove("border-blue-500", "bg-blue-50/50");
+          placedArea.querySelectorAll(".gap-slot").forEach(function (slot) {
+            slot.classList.remove("drag-target");
+          });
+        }
+
+        dragState.sourceType = null;
+        dragState.tileId = null;
+        dragState.fromIndex = -1;
+        dragState.pointerId = null;
+        dragState.startX = 0;
+        dragState.startY = 0;
+        dragState.activeDrag = false;
+        dragState.targetSlot = null;
+        dragState.floatingEl = null;
+        dragState.sourceEl = null;
+      }
+
+      function applyBankDrop(item, tileId, dropIdx) {
+        const w = ensureWork(item, false);
+        if (w.placedIds.indexOf(tileId) !== -1) return;
+        const clamped = Math.max(0, Math.min(dropIdx, w.placedIds.length));
+        w.placedIds.splice(clamped, 0, tileId);
+        w.insertIndex = null;
+      }
+
+      function applyPlacedReorder(item, rawGapIdx) {
+        const w = ensureWork(item, false);
+        const fromIdx = dragState.fromIndex;
+        if (fromIdx < 0 || fromIdx >= w.placedIds.length) return;
+
+        const clampedGap = Math.max(0, Math.min(rawGapIdx, w.placedIds.length));
+        const movedTileId = w.placedIds[fromIdx];
+        w.placedIds.splice(fromIdx, 1);
+
+        // Moving forward shifts subsequent indices left by 1 after removal
+        const adjustedIdx = fromIdx < clampedGap ? clampedGap - 1 : clampedGap;
+        const finalIdx = Math.max(0, Math.min(adjustedIdx, w.placedIds.length));
+        w.placedIds.splice(finalIdx, 0, movedTileId);
+        w.insertIndex = null;
+      }
+
+      function attachBankTileInteractions(btn, item, tile) {
+        btn.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          dragState.sourceType = "bank";
+          dragState.tileId = tile.tileId;
+          dragState.fromIndex = -1;
+          dragState.pointerId = e.pointerId;
+          dragState.startX = e.clientX;
+          dragState.startY = e.clientY;
+          dragState.activeDrag = false;
+          dragState.suppressClick = false;
+          dragState.targetSlot = null;
+          dragState.sourceEl = btn;
+
+          try {
+            btn.setPointerCapture(e.pointerId);
+          } catch (err) {}
+        });
+
+        btn.addEventListener("pointermove", function (e) {
+          if (dragState.pointerId !== e.pointerId || dragState.sourceType !== "bank") return;
+          const dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
+
+          if (!dragState.activeDrag && dist > 6) {
+            dragState.activeDrag = true;
+            dragState.suppressClick = true;
+            btn.classList.add("tile-dragging");
+
+            const chip = document.createElement("div");
+            chip.className = "drag-floating-chip";
+            chip.textContent = tile.text;
+            document.body.appendChild(chip);
+            dragState.floatingEl = chip;
+          }
+
+          if (dragState.activeDrag) {
+            if (dragState.floatingEl) {
+              dragState.floatingEl.style.left = e.clientX + "px";
+              dragState.floatingEl.style.top = e.clientY + "px";
+            }
+
+            const placedArea = document.getElementById("placedWordsArea");
+            const w = ensureWork(item, false);
+            if (isPointerOverPlacementArea(e.clientX, e.clientY)) {
+              placedArea.classList.add("border-blue-500", "bg-blue-50/50");
+              const gapIdx = findNearestGapIndex(e.clientX, e.clientY, w.placedIds.length);
+              highlightTargetGap(gapIdx);
+            } else {
+              placedArea.classList.remove("border-blue-500", "bg-blue-50/50");
+              highlightTargetGap(null);
+            }
+          }
+        });
+
+        btn.addEventListener("pointerup", function (e) {
+          if (dragState.pointerId !== e.pointerId || dragState.sourceType !== "bank") return;
+          try {
+            btn.releasePointerCapture(e.pointerId);
+          } catch (err) {}
+
+          const wasDragging = dragState.activeDrag;
+          const droppedInArea = isPointerOverPlacementArea(e.clientX, e.clientY);
+          const w = ensureWork(item, false);
+          const dropGap = dragState.targetSlot !== null
+            ? dragState.targetSlot
+            : findNearestGapIndex(e.clientX, e.clientY, w.placedIds.length);
+          const draggedTileId = dragState.tileId;
+
+          if (wasDragging && droppedInArea && draggedTileId !== null) {
+            applyBankDrop(item, draggedTileId, dropGap);
+            cleanupDragVisuals();
+            saveState();
+            renderAll();
+          } else {
+            cleanupDragVisuals();
+          }
+        });
+
+        btn.addEventListener("pointercancel", function (e) {
+          if (dragState.pointerId !== e.pointerId || dragState.sourceType !== "bank") return;
+          cleanupDragVisuals();
+        });
+
+        btn.addEventListener("click", function () {
+          if (dragState.suppressClick) {
+            dragState.suppressClick = false;
+            return;
+          }
+          handleBankTileClick(item, tile.tileId);
+        });
+      }
+
+      function attachPlacedTileInteractions(btn, item, idx) {
+        btn.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          dragState.sourceType = "placed";
+          dragState.tileId = null;
+          dragState.fromIndex = idx;
+          dragState.pointerId = e.pointerId;
+          dragState.startX = e.clientX;
+          dragState.startY = e.clientY;
+          dragState.activeDrag = false;
+          dragState.suppressClick = false;
+          dragState.targetSlot = null;
+          dragState.sourceEl = btn;
+
+          try {
+            btn.setPointerCapture(e.pointerId);
+          } catch (err) {}
+        });
+
+        btn.addEventListener("pointermove", function (e) {
+          if (dragState.pointerId !== e.pointerId || dragState.sourceType !== "placed") return;
+          const dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
+
+          if (!dragState.activeDrag && dist > 6) {
+            dragState.activeDrag = true;
+            dragState.suppressClick = true;
+            btn.classList.add("tile-dragging");
+
+            const placedArea = document.getElementById("placedWordsArea");
+            placedArea.classList.add("border-blue-500", "bg-blue-50/50");
+
+            const chip = document.createElement("div");
+            chip.className = "drag-floating-chip";
+            chip.textContent = btn.textContent;
+            document.body.appendChild(chip);
+            dragState.floatingEl = chip;
+          }
+
+          if (dragState.activeDrag) {
+            if (dragState.floatingEl) {
+              dragState.floatingEl.style.left = e.clientX + "px";
+              dragState.floatingEl.style.top = e.clientY + "px";
+            }
+            const w = ensureWork(item, false);
+            const gapIdx = findNearestGapIndex(e.clientX, e.clientY, w.placedIds.length);
+            highlightTargetGap(gapIdx);
+          }
+        });
+
+        btn.addEventListener("pointerup", function (e) {
+          if (dragState.pointerId !== e.pointerId || dragState.sourceType !== "placed") return;
+          try {
+            btn.releasePointerCapture(e.pointerId);
+          } catch (err) {}
+
+          const wasDragging = dragState.activeDrag;
+          const w = ensureWork(item, false);
+          const targetGap = dragState.targetSlot !== null
+            ? dragState.targetSlot
+            : findNearestGapIndex(e.clientX, e.clientY, w.placedIds.length);
+
+          if (wasDragging) {
+            applyPlacedReorder(item, targetGap);
+            cleanupDragVisuals();
+            saveState();
+            renderAll();
+          } else {
+            cleanupDragVisuals();
+          }
+        });
+
+        btn.addEventListener("pointercancel", function (e) {
+          if (dragState.pointerId !== e.pointerId || dragState.sourceType !== "placed") return;
+          cleanupDragVisuals();
+        });
+
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (dragState.suppressClick) {
+            dragState.suppressClick = false;
+            return;
+          }
+          handlePlacedTileReturn(item, idx);
+        });
+      }
+
+      /* ======================================================================
+         5. Rendering
+         ====================================================================== */
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderHeader() {
+        const solvedCount = state.solvedIds.length;
+        const wrongCount = state.wrongIds.length;
+        const pct = Math.round((solvedCount / ITEMS.length) * 100);
+
+        document.getElementById("statSolved").textContent = String(solvedCount);
+        document.getElementById("statWrong").textContent = String(wrongCount);
+        document.getElementById("reviewBadgeCount").textContent = String(wrongCount);
+        document.getElementById("progressBar").style.width = pct + "%";
+
+        const reviewBtn = document.getElementById("btnToggleReviewMode");
+        const reviewBadge = document.getElementById("reviewBadgeCount");
+        if (state.reviewMode) {
+          reviewBtn.className =
+            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-600 bg-rose-600 text-xs sm:text-sm font-bold text-white shadow-sm transition";
+          reviewBadge.className =
+            "px-1.5 py-0.5 rounded-full bg-white text-rose-600 text-[11px] font-extrabold";
+        } else {
+          reviewBtn.className =
+            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 hover:border-rose-300 transition";
+          reviewBadge.className =
+            "px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-extrabold";
+        }
+
+        const seqBtn = document.getElementById("btnOrderSequential");
+        const rndBtn = document.getElementById("btnOrderRandom");
+        if (state.navOrder === "sequential") {
+          seqBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs";
+          rndBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+        } else {
+          rndBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-600 shadow-xs";
+          seqBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+        }
+      }
+
+      function renderPassageTabs() {
+        const container = document.getElementById("passageTabs");
+        container.innerHTML = "";
+        PASSAGE_TABS.forEach(function (tab) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const active = state.passageFilter === tab;
+          btn.className = active
+            ? "shrink-0 px-3 py-1.5 rounded-full bg-blue-600 text-white text-xs font-extrabold shadow-sm"
+            : "shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition";
+          btn.textContent = tab;
+          btn.addEventListener("click", function () {
+            state.passageFilter = tab;
+            state.modelAnswerVisible = false;
+            const filtered = getFilteredItems();
+            if (filtered.length > 0 && !filtered.some(function (it) { return it.id === state.currentId; })) {
+              state.currentId = filtered[0].id;
+            }
+            saveState();
+            renderAll();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderWrongNotebook() {
+        const panel = document.getElementById("wrongNotebookPanel");
+        const list = document.getElementById("wrongListContainer");
+        const wrongItems = ITEMS.filter(function (it) { return state.wrongIds.indexOf(it.id) !== -1; });
+
+        if (!state.reviewMode && wrongItems.length === 0) {
+          panel.classList.add("hidden");
+          panel.classList.remove("flex");
+          return;
+        }
+
+        panel.classList.remove("hidden");
+        panel.classList.add("flex");
+        list.innerHTML = "";
+
+        if (wrongItems.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "py-4 text-center text-xs sm:text-sm font-semibold text-slate-500";
+          empty.textContent = "현재 오답 노트에 기록된 문항이 없습니다.";
+          list.appendChild(empty);
+          return;
+        }
+
+        wrongItems.forEach(function (item) {
+          const w = ensureWork(item, false);
+          const selected = item.id === state.currentId;
+
+          const row = document.createElement("div");
+          row.className = selected
+            ? "p-3 rounded-xl bg-rose-50/70 border border-rose-300 flex items-start justify-between gap-2"
+            : "p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2";
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "flex-1 text-left flex flex-col gap-0.5";
+          openBtn.innerHTML =
+            "<span class='text-xs font-extrabold text-rose-700'>" +
+            escapeHtml(item.passage + " · " + item.code + "번") +
+            "</span>" +
+            "<span class='text-xs sm:text-sm font-bold text-slate-900'>" +
+            escapeHtml(item.ko) +
+            "</span>" +
+            (w.reviewReasons.length > 0
+              ? "<span class='text-[11px] font-semibold text-amber-800 mt-0.5'>틀린 이유: " + escapeHtml(w.reviewReasons[0]) + "</span>"
+              : "");
+
+          openBtn.addEventListener("click", function () {
+            state.currentId = item.id;
+            state.modelAnswerVisible = false;
+            if (state.reviewMode) {
+              ensureWork(item, true);
+            }
+            saveState();
+            renderAll();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className =
+            "shrink-0 px-2.5 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-700 text-xs font-extrabold hover:bg-rose-600 hover:text-white transition";
+          delBtn.textContent = "오답 삭제";
+          delBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            deleteWrongItem(item.id);
+          });
+
+          row.appendChild(openBtn);
+          row.appendChild(delBtn);
+          list.appendChild(row);
+        });
+      }
+
+      function renderQuestionNav(filteredItems) {
+        const strip = document.getElementById("questionNavStrip");
+        const summary = document.getElementById("navSummary");
+        strip.innerHTML = "";
+
+        if (filteredItems.length === 0) {
+          summary.textContent = "표시 문항 0개";
+          return;
+        }
+
+        let idx = filteredItems.findIndex(function (it) { return it.id === state.currentId; });
+        if (idx === -1) idx = 0;
+        const curItem = filteredItems[idx];
+
+        const scope = state.reviewMode ? "오답 집중 복습" : state.passageFilter;
+        const orderLabel = state.navOrder === "random" ? "랜덤" : "순차";
+        summary.textContent =
+          scope + " (" + orderLabel + ") · " + filteredItems.length + "문항 중 " + (idx + 1) + "번째 (" + curItem.code + "번)";
+
+        filteredItems.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isCurrent = item.id === curItem.id;
+          const isSolved = state.solvedIds.indexOf(item.id) !== -1;
+          const isWrong = state.wrongIds.indexOf(item.id) !== -1;
+
+          let cls = "w-9 h-8 rounded-lg text-xs font-extrabold border transition flex items-center justify-center ";
+          if (isCurrent) {
+            cls += "bg-blue-600 text-white border-blue-600 ring-2 ring-blue-300 ";
+          } else if (isWrong && isSolved) {
+            cls += "bg-emerald-50 text-emerald-700 border-rose-400 border-2 ";
+          } else if (isWrong) {
+            cls += "bg-rose-50 text-rose-700 border-rose-300 ";
+          } else if (isSolved) {
+            cls += "bg-emerald-50 text-emerald-700 border-emerald-300 ";
+          } else {
+            cls += "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 ";
+          }
+
+          btn.className = cls;
+          btn.textContent = item.code;
+          btn.addEventListener("click", function () {
+            state.currentId = item.id;
+            state.modelAnswerVisible = false;
+            document.getElementById("hintBox").classList.add("hidden");
+            if (state.reviewMode) {
+              ensureWork(item, true);
+            }
+            saveState();
+            renderAll();
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderPassageTabs();
+        renderWrongNotebook();
+
+        const filtered = getFilteredItems();
+        renderQuestionNav(filtered);
+
+        const qCard = document.getElementById("questionCard");
+        const emptyCard = document.getElementById("emptyFilterCard");
+
+        if (filtered.length === 0) {
+          qCard.classList.add("hidden");
+          emptyCard.classList.remove("hidden");
+          emptyCard.classList.add("flex");
+          return;
+        }
+
+        qCard.classList.remove("hidden");
+        emptyCard.classList.add("hidden");
+        emptyCard.classList.remove("flex");
+
+        let curIdx = filtered.findIndex(function (it) { return it.id === state.currentId; });
+        if (curIdx === -1) {
+          curIdx = 0;
+          state.currentId = filtered[0].id;
+        }
+
+        const item = filtered[curIdx];
+        const w = ensureWork(item, false);
+        const tiles = extractWordTiles(item.en);
+        const tileMap = new Map();
+        tiles.forEach(function (t) { tileMap.set(t.tileId, t); });
+
+        const isSolved = state.solvedIds.indexOf(item.id) !== -1;
+        const isWrong = state.wrongIds.indexOf(item.id) !== -1;
+        const isReviewWrongItem = state.reviewMode && isWrong;
+
+        document.getElementById("qPassageBadge").textContent = item.passage;
+        document.getElementById("qIndexBadge").textContent = "문항 " + (curIdx + 1) + " / " + filtered.length + " (" + item.code + "번)";
+        document.getElementById("koreanPromptText").textContent = item.ko;
+
+        const solvedBadge = document.getElementById("qSolvedBadge");
+        if (isSolved) {
+          solvedBadge.className = "px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold";
+          solvedBadge.textContent = "완료";
+        } else {
+          solvedBadge.className = "px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold";
+          solvedBadge.textContent = "미완료";
+        }
+
+        const wrongBadge = document.getElementById("qWrongBadge");
+        const delWrongBtn = document.getElementById("btnDeleteCurrentWrong");
+        if (isWrong) {
+          wrongBadge.classList.remove("hidden");
+          delWrongBtn.classList.remove("hidden");
+        } else {
+          wrongBadge.classList.add("hidden");
+          delWrongBtn.classList.add("hidden");
+        }
+
+        // Hide model answer in wrong-answer review mode
+        const toggleModelBtn = document.getElementById("btnToggleModelAnswer");
+        const hintBox = document.getElementById("hintBox");
+        const modelBox = document.getElementById("modelAnswerBox");
+
+        if (isReviewWrongItem) {
+          toggleModelBtn.classList.add("hidden");
+          modelBox.classList.add("hidden");
+          state.modelAnswerVisible = false;
+        } else {
+          toggleModelBtn.classList.remove("hidden");
+          document.getElementById("modelAnswerText").textContent = item.en;
+          if (state.modelAnswerVisible) {
+            modelBox.classList.remove("hidden");
+          } else {
+            modelBox.classList.add("hidden");
+          }
+        }
+
+        // Wrong-answer review diagnostic reason box (only reasons, never model answer)
+        const reviewReasonBox = document.getElementById("reviewReasonBox");
+        const reviewReasonList = document.getElementById("reviewReasonList");
+        if (isReviewWrongItem) {
+          hintBox.classList.add("hidden");
+          reviewReasonBox.classList.remove("hidden");
+          reviewReasonBox.classList.add("flex");
+          reviewReasonList.innerHTML = "";
+
+          const reasons = w.reviewReasons.length > 0
+            ? w.reviewReasons
+            : ["오답 노트에 등록된 문항입니다. 모범답안 없이 처음부터 직접 영작해 보세요."];
+
+          reasons.forEach(function (r) {
+            const li = document.createElement("li");
+            li.textContent = r;
+            reviewReasonList.appendChild(li);
+          });
+        } else {
+          reviewReasonBox.classList.add("hidden");
+          reviewReasonBox.classList.remove("flex");
+        }
+
+        // Mode tabs
+        const isBank = state.mode === "bank";
+        document.getElementById("btnModeBank").className = isBank
+          ? "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-600 shadow-sm"
+          : "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900";
+        document.getElementById("btnModeTyping").className = !isBank
+          ? "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-600 shadow-sm"
+          : "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900";
+
+        const bankSection = document.getElementById("wordArrangementSection");
+        const typingSection = document.getElementById("directTypingSection");
+        if (isBank) {
+          bankSection.classList.remove("hidden");
+          typingSection.classList.add("hidden");
+          typingSection.classList.remove("flex");
+        } else {
+          bankSection.classList.add("hidden");
+          typingSection.classList.remove("hidden");
+          typingSection.classList.add("flex");
+        }
+
+        // Placed words area
+        document.getElementById("placedCountLabel").textContent = w.placedIds.length + " / " + tiles.length + "개 배치";
+        document.getElementById("btnUndoLastPlaced").disabled = w.placedIds.length === 0;
+
+        const placedArea = document.getElementById("placedWordsArea");
+        placedArea.innerHTML = "";
+
+        function createGapSlot(slotIdx) {
+          const slot = document.createElement("button");
+          slot.type = "button";
+          const isSelected = w.insertIndex === slotIdx;
+          slot.className = "gap-slot" + (isSelected ? " active-insert" : "");
+          slot.dataset.gapIndex = String(slotIdx);
+          slot.setAttribute("aria-label", (slotIdx + 1) + "번째 위치에 삽입 지정");
+          slot.addEventListener("click", function (e) {
+            e.stopPropagation();
+            w.insertIndex = w.insertIndex === slotIdx ? null : slotIdx;
+            saveState();
+            renderAll();
+          });
+          return slot;
+        }
+
+        if (w.placedIds.length === 0) {
+          placedArea.classList.remove("border-solid", "border-blue-300", "bg-white");
+          placedArea.classList.add("border-dashed", "border-slate-300", "bg-slate-50");
+
+          const zeroSlot = createGapSlot(0);
+          zeroSlot.style.display = "none";
+          placedArea.appendChild(zeroSlot);
+
+          const placeholder = document.createElement("div");
+          placeholder.className = "w-full py-6 text-center text-xs sm:text-sm font-semibold text-slate-400 select-none";
+          placeholder.textContent = isReviewWrongItem
+            ? "처음부터 빈 상태에서 단어를 클릭하거나 끌어다 문장을 구성해 보세요."
+            : "아래 단어 은행에서 단어를 클릭하거나 끌어다 놓아 배열해 보세요.";
+          placedArea.appendChild(placeholder);
+        } else {
+          placedArea.classList.remove("border-dashed", "border-slate-300", "bg-slate-50");
+          placedArea.classList.add("border-solid", "border-blue-300", "bg-white");
+
+          placedArea.appendChild(createGapSlot(0));
+
+          w.placedIds.forEach(function (tileId, idx) {
+            const tile = tileMap.get(tileId);
+            if (!tile) return;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "draggable-tile px-3 py-2 rounded-xl bg-blue-50 border border-blue-300 text-blue-950 font-bold text-sm sm:text-[15px] shadow-xs hover:bg-blue-100 active:scale-95 transition";
+            btn.textContent = tile.text;
+
+            attachPlacedTileInteractions(btn, item, idx);
+            placedArea.appendChild(btn);
+
+            placedArea.appendChild(createGapSlot(idx + 1));
+          });
+        }
+
+        // Word bank area (supports both tap-to-add/insert and drag-to-placement-area)
+        const bankArea = document.getElementById("wordBankArea");
+        bankArea.innerHTML = "";
+        const placedSet = new Set(w.placedIds);
+        const bankSeq = Array.isArray(w.bankOrder) && w.bankOrder.length === tiles.length
+          ? w.bankOrder
+          : tiles.map(function (t) { return t.tileId; });
+
+        bankSeq.forEach(function (tileId) {
+          const tile = tileMap.get(tileId);
+          if (!tile) return;
+          const isPlaced = placedSet.has(tileId);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = isPlaced;
+          btn.className = isPlaced
+            ? "px-3 py-2 rounded-xl bg-slate-200/70 border border-dashed border-slate-300 text-slate-400 font-semibold text-sm sm:text-[15px] opacity-40 cursor-not-allowed select-none"
+            : "draggable-tile px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-sm sm:text-[15px] shadow-xs hover:border-blue-500 hover:bg-blue-50/50 active:scale-95 transition select-none";
+          btn.textContent = tile.text;
+
+          if (!isPlaced) {
+            attachBankTileInteractions(btn, item, tile);
+          }
+
+          bankArea.appendChild(btn);
+        });
+
+        // Typing area
+        const typingInput = document.getElementById("typingInput");
+        if (typingInput.value !== (w.typingText || "")) {
+          typingInput.value = w.typingText || "";
+        }
+
+        document.getElementById("btnPrevQuestion").disabled = filtered.length <= 1 || (state.navOrder === "sequential" && curIdx <= 0);
+        document.getElementById("btnNextQuestion").disabled = filtered.length <= 1 || (state.navOrder === "sequential" && curIdx >= filtered.length - 1);
+
+        renderFeedback(item, w, isReviewWrongItem);
+      }
+
+      function renderFeedback(item, w, isReviewWrongItem) {
+        const card = document.getElementById("gradingFeedbackCard");
+        const titleEl = document.getElementById("gradingFeedbackTitle");
+        const reasonsEl = document.getElementById("gradingReasonsList");
+        const diffEl = document.getElementById("gradingTokenDiff");
+        const summaryEl = document.getElementById("gradingAnswerSummary");
+        const delWrongBtn = document.getElementById("btnFeedbackDeleteWrong");
+
+        if (!w.feedback) {
+          card.classList.add("hidden");
+          card.classList.remove("flex");
+          return;
+        }
+
+        card.classList.remove("hidden");
+        card.classList.add("flex");
+        reasonsEl.innerHTML = "";
+        diffEl.innerHTML = "";
+
+        const fb = w.feedback;
+        const inWrong = state.wrongIds.indexOf(item.id) !== -1;
+
+        if (fb.isCorrect) {
+          card.className = "p-4 rounded-xl border border-emerald-300 bg-emerald-50/80 flex flex-col gap-3";
+          titleEl.className = "text-sm sm:text-base font-extrabold text-emerald-800";
+
+          if (w.correctedAfterMistake || inWrong) {
+            titleEl.textContent = "정답입니다! (세션 내 오답/힌트 이력이 있어 오답 노트에 유지됩니다)";
+          } else {
+            titleEl.textContent = "정답입니다!";
+          }
+
+          summaryEl.classList.remove("hidden");
+          summaryEl.innerHTML = "<strong class='text-slate-600 mr-1.5'>정답 문장:</strong><span class='font-bold'>" + escapeHtml(item.en) + "</span>";
+        } else {
+          card.className = "p-4 rounded-xl border border-rose-300 bg-rose-50/80 flex flex-col gap-3";
+          titleEl.className = "text-sm sm:text-base font-extrabold text-rose-800";
+          titleEl.textContent = "오답입니다 (오답 노트에 기록됨)";
+
+          (fb.reasons || []).forEach(function (r) {
+            const div = document.createElement("div");
+            div.className = "text-rose-900";
+            div.textContent = "• " + r;
+            reasonsEl.appendChild(div);
+          });
+
+          fb.userDiff.forEach(function (tok) {
+            const span = document.createElement("span");
+            span.className = tok.ok
+              ? "px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold"
+              : "px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-900 text-xs font-bold underline decoration-wavy";
+            span.textContent = tok.text;
+            diffEl.appendChild(span);
+          });
+
+          if (isReviewWrongItem) {
+            summaryEl.classList.add("hidden");
+          } else {
+            summaryEl.classList.remove("hidden");
+            summaryEl.innerHTML = "<strong class='text-slate-600 mr-1.5'>참고 문장:</strong><span class='font-bold'>" + escapeHtml(item.en) + "</span>";
+          }
+        }
+
+        if (inWrong) {
+          delWrongBtn.classList.remove("hidden");
+        } else {
+          delWrongBtn.classList.add("hidden");
+        }
+      }
+
+      /* ======================================================================
+         6. Grading, Hints & Event Wiring
+         ====================================================================== */
+      function handleCheckAnswer() {
+        const filtered = getFilteredItems();
+        if (filtered.length === 0) return;
+
+        const item = filtered.find(function (it) { return it.id === state.currentId; }) || filtered[0];
+        const w = ensureWork(item, false);
+        const tiles = extractWordTiles(item.en);
+        const tileMap = new Map();
+        tiles.forEach(function (t) { tileMap.set(t.tileId, t); });
+
+        let attempt = "";
+        if (state.mode === "bank") {
+          attempt = w.placedIds
+            .map(function (id) {
+              const t = tileMap.get(id);
+              return t ? t.text : "";
+            })
+            .join(" ");
+        } else {
+          const typingEl = document.getElementById("typingInput");
+          attempt = typingEl.value;
+          w.typingText = attempt;
+        }
+
+        const result = gradeSentence(item.en, attempt);
+        w.feedback = result;
+        const wasWrongBefore = state.wrongIds.indexOf(item.id) !== -1;
+
+        if (!result.isCorrect) {
+          w.correctedAfterMistake = false;
+          recordWrongItem(item.id, result.reasons);
+        } else {
+          markSolvedItem(item.id);
+          if (state.hadMistakeById[item.id] || wasWrongBefore) {
+            w.correctedAfterMistake = true;
+            if (state.wrongIds.indexOf(item.id) === -1) {
+              state.wrongIds.push(item.id);
+            }
+          } else {
+            w.correctedAfterMistake = false;
+            if (state.reviewMode) {
+              state.wrongIds = state.wrongIds.filter(function (id) { return id !== item.id; });
+            }
+          }
+        }
+
+        saveState();
+        renderAll();
+      }
+
+      function handleHint() {
+        const item = getItemById(state.currentId);
+        const w = ensureWork(item, false);
+        const tiles = extractWordTiles(item.en);
+
+        recordWrongItem(item.id, ["힌트를 사용한 문항입니다. 어순과 단어 형태를 점검하며 처음부터 완성해 보세요."]);
+
+        const hintBox = document.getElementById("hintBox");
+        hintBox.classList.remove("hidden");
+
+        if (state.mode === "bank") {
+          let idx = 0;
+          while (
+            idx < tiles.length &&
+            idx < w.placedIds.length &&
+            w.placedIds[idx] === tiles[idx].tileId
+          ) {
+            idx++;
+          }
+          if (idx >= tiles.length) {
+            hintBox.textContent = "모든 단어가 배치되었습니다. '채점하기'를 눌러 확인하세요. (오답 노트에 기록됨)";
+          } else {
+            hintBox.textContent =
+              "힌트: " + (idx + 1) + "번째 위치 단어는 \"" + tiles[idx].text + "\" 입니다. (오답 노트에 기록됨)";
+          }
+        } else {
+          const userToks = tokenizeForGrade(w.typingText || "");
+          const targetToks = tokenizeForGrade(item.en);
+          let idx = 0;
+          while (idx < targetToks.length && idx < userToks.length && userToks[idx].norm === targetToks[idx].norm) {
+            idx++;
+          }
+          if (idx >= targetToks.length) {
+            hintBox.textContent = "입력한 단어 수가 맞습니다. '채점하기'를 눌러 확인하세요. (오답 노트에 기록됨)";
+          } else {
+            hintBox.textContent =
+              "힌트: " + (idx + 1) + "번째 단어는 \"" + targetToks[idx].raw + "\" 입니다. (오답 노트에 기록됨)";
+          }
+        }
+
+        saveState();
+        renderHeader();
+        renderWrongNotebook();
+        document.getElementById("qWrongBadge").classList.remove("hidden");
+        document.getElementById("btnDeleteCurrentWrong").classList.remove("hidden");
+      }
+
+      function navigateQuestion(delta) {
+        const filtered = getFilteredItems();
+        if (filtered.length === 0) return;
+
+        let nextItem = null;
+        if (state.navOrder === "random") {
+          const candidates = filtered.filter(function (it) { return it.id !== state.currentId; });
+          const pool = candidates.length > 0 ? candidates : filtered;
+          nextItem = pool[Math.floor(Math.random() * pool.length)];
+        } else {
+          const idx = filtered.findIndex(function (it) { return it.id === state.currentId; });
+          const nextIdx = (idx === -1 ? 0 : idx) + delta;
+          if (nextIdx < 0 || nextIdx >= filtered.length) return;
+          nextItem = filtered[nextIdx];
+        }
+
+        if (!nextItem) return;
+        state.currentId = nextItem.id;
+        state.modelAnswerVisible = false;
+        document.getElementById("hintBox").classList.add("hidden");
+
+        if (state.reviewMode) {
+          ensureWork(nextItem, true);
+        }
+
+        saveState();
+        renderAll();
+      }
+
+      function wireEvents() {
+        document.getElementById("btnModeBank").addEventListener("click", function () {
+          state.mode = "bank";
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById("btnModeTyping").addEventListener("click", function () {
+          state.mode = "typing";
+          saveState();
+          renderAll();
+          document.getElementById("typingInput").focus();
+        });
+
+        document.getElementById("btnOrderSequential").addEventListener("click", function () {
+          state.navOrder = "sequential";
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById("btnOrderRandom").addEventListener("click", function () {
+          state.navOrder = "random";
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById("btnToggleReviewMode").addEventListener("click", function () {
+          state.reviewMode = !state.reviewMode;
+          state.modelAnswerVisible = false;
+          document.getElementById("hintBox").classList.add("hidden");
+
+          const filtered = getFilteredItems();
+          if (filtered.length > 0) {
+            const target = filtered.some(function (it) { return it.id === state.currentId; })
+              ? getItemById(state.currentId)
+              : filtered[0];
+            state.currentId = target.id;
+            if (state.reviewMode) {
+              ensureWork(target, true);
+            }
+          }
+
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", function (e) {
+          state.searchQuery = e.target.value;
+          const filtered = getFilteredItems();
+          if (filtered.length > 0 && !filtered.some(function (it) { return it.id === state.currentId; })) {
+            state.currentId = filtered[0].id;
+          }
+          renderAll();
+        });
+
+        document.getElementById("btnShowAllQuestions").addEventListener("click", function () {
+          state.passageFilter = "전체";
+          state.reviewMode = false;
+          state.searchQuery = "";
+          document.getElementById("searchInput").value = "";
+          state.currentId = 1;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById("btnDeleteCurrentWrong").addEventListener("click", function () {
+          deleteWrongItem(state.currentId);
+        });
+
+        document.getElementById("btnFeedbackDeleteWrong").addEventListener("click", function () {
+          deleteWrongItem(state.currentId);
+        });
+
+        document.getElementById("btnDeleteAllWrong").addEventListener("click", function () {
+          const bar = document.getElementById("deleteAllWrongConfirm");
+          bar.classList.remove("hidden");
+          bar.classList.add("flex");
+        });
+
+        document.getElementById("btnCancelDeleteAllWrong").addEventListener("click", function () {
+          const bar = document.getElementById("deleteAllWrongConfirm");
+          bar.classList.add("hidden");
+          bar.classList.remove("flex");
+        });
+
+        document.getElementById("btnConfirmDeleteAllWrong").addEventListener("click", deleteAllWrongItems);
+
+        document.getElementById("btnHint").addEventListener("click", handleHint);
+
+        document.getElementById("btnToggleModelAnswer").addEventListener("click", function () {
+          const isWrong = state.wrongIds.indexOf(state.currentId) !== -1;
+          if (state.reviewMode && isWrong) return;
+          state.modelAnswerVisible = !state.modelAnswerVisible;
+          renderAll();
+        });
+
+        document.getElementById("placedWordsArea").addEventListener("click", function () {
+          const item = getItemById(state.currentId);
+          const w = ensureWork(item, false);
+          if (w.insertIndex !== null) {
+            w.insertIndex = null;
+            saveState();
+            renderAll();
+          }
+        });
+
+        document.getElementById("btnUndoLastPlaced").addEventListener("click", function () {
+          const item = getItemById(state.currentId);
+          const w = ensureWork(item, false);
+          if (w.placedIds.length === 0) return;
+          w.placedIds.pop();
+          w.insertIndex = null;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById("btnClearPlaced").addEventListener("click", function () {
+          const item = getItemById(state.currentId);
+          const w = ensureWork(item, false);
+          w.placedIds = [];
+          w.insertIndex = null;
+          w.feedback = null;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById("btnShuffleBank").addEventListener("click", function () {
+          const item = getItemById(state.currentId);
+          const w = ensureWork(item, false);
+          const tiles = extractWordTiles(item.en);
+          const placedSet = new Set(w.placedIds);
+          const remaining = tiles.filter(function (t) { return !placedSet.has(t.tileId); });
+          const reshuffled = shuffleBankOrder(remaining).map(function (t) { return t.tileId; });
+
+          let ptr = 0;
+          const base = Array.isArray(w.bankOrder) && w.bankOrder.length === tiles.length
+            ? w.bankOrder
+            : tiles.map(function (t) { return t.tileId; });
+
+          w.bankOrder = base.map(function (id) {
+            return placedSet.has(id) ? id : reshuffled[ptr++];
+          });
+          saveState();
+          renderAll();
+        });
+
+        const typingInput = document.getElementById("typingInput");
+        typingInput.addEventListener("input", function (e) {
+          const item = getItemById(state.currentId);
+          const w = ensureWork(item, false);
+          w.typingText = e.target.value;
+          saveState();
+        });
+
+        typingInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            handleCheckAnswer();
+          }
+        });
+
+        document.getElementById("btnClearTyping").addEventListener("click", function () {
+          const item = getItemById(state.currentId);
+          const w = ensureWork(item, false);
+          w.typingText = "";
+          w.feedback = null;
+          typingInput.value = "";
+          saveState();
+          renderAll();
+          typingInput.focus();
+        });
+
+        document.getElementById("btnCheckAnswer").addEventListener("click", handleCheckAnswer);
+        document.getElementById("btnPrevQuestion").addEventListener("click", function () { navigateQuestion(-1); });
+        document.getElementById("btnNextQuestion").addEventListener("click", function () { navigateQuestion(1); });
+
+        document.getElementById("btnResetProgress").addEventListener("click", function () {
+          const bar = document.getElementById("resetConfirmBar");
+          bar.classList.remove("hidden");
+          bar.classList.add("flex");
+        });
+
+        document.getElementById("btnCancelReset").addEventListener("click", function () {
+          const bar = document.getElementById("resetConfirmBar");
+          bar.classList.add("hidden");
+          bar.classList.remove("flex");
+        });
+
+        document.getElementById("btnConfirmReset").addEventListener("click", function () {
+          state.solvedIds = [];
+          state.wrongIds = [];
+          state.hadMistakeById = {};
+          state.workById = {};
+          state.currentId = 1;
+          state.passageFilter = "전체";
+          state.reviewMode = false;
+          state.modelAnswerVisible = false;
+          document.getElementById("hintBox").classList.add("hidden");
+          const bar = document.getElementById("resetConfirmBar");
+          bar.classList.add("hidden");
+          bar.classList.remove("flex");
+          saveState();
+          renderAll();
+        });
+      }
+
+      /* ======================================================================
+         7. Start App
+         ====================================================================== */
+      loadState();
+      wireEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
